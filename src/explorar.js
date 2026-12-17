@@ -42,7 +42,10 @@ const {
     resumenVentas,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    clientesRecurrentes,
+    clientesRecurrentesSet,
+    clientesRecurrentesMap
 } = require("./analitica");
 
 console.log("ventas validas:");
@@ -59,3 +62,39 @@ console.log(unidadesPorProducto(ventas));
 
 console.log("top 3 productos:");
 console.log(topProductosPorValor(ventas, 3));
+
+const { generarVentasNo } = require("./generador");
+console.log("clientes recurrentes originales:");
+console.log(clientesRecurrentes(ventas));
+
+console.log("clientes recurrentes con Set:");
+console.log(clientesRecurrentesSet(ventas));
+
+console.log("clientes recurrentes con Map:");
+console.log(clientesRecurrentesMap(ventas));
+
+const ventasPrueba = generarVentasNo(5000);
+console.log("prueba con 5000 ventas:");
+console.log(clientesRecurrentesSet(ventasPrueba).sort());
+console.log(clientesRecurrentesMap(ventasPrueba).sort());
+
+
+
+const cantidadesMedicion = [1000, 10000, 100000];
+
+for (const n of cantidadesMedicion) {
+    const datosMedicion = generarVentasNo(n);
+    console.log("medicion con", n, "ventas:");
+    if (n <= 10000) {
+        console.time("original " + n);
+        clientesRecurrentes(datosMedicion);
+        console.timeEnd("original " + n);
+    }
+    console.time("Set " + n);
+    clientesRecurrentesSet(datosMedicion);
+    console.timeEnd("Set " + n);
+
+    console.time("Map " + n);
+    clientesRecurrentesMap(datosMedicion);
+    console.timeEnd("Map " + n);
+}

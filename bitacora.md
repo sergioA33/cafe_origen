@@ -125,3 +125,30 @@ Las dos tienen complejidad O(n) en tiempo, porque las constantes no se tienen en
 Decidi dejar la version de una pasada porque utiliza menos memoria y realiza menos recorridos.
 
 ---------mini reto 8 --------
+
+en este minirreto trabaje en mejorar la forma de encontrar los clientes que compran mas de una vez.
+
+1. entender el problema
+
+primero revise lo que hacia la funcion y entendi que necesitaba encontrar los clientes que aparecian varias veces en las ventas.
+
+2. ejemplos
+
+con las ventas que tenia desde el inicio, los clientes que se repetian eran C01, C02 y C03. tambien tuve en cuenta que podia no haber ventas o que ningun cliente se repitiera.
+
+3. primera forma de hacerlo
+
+al principio la funcion comparaba los clientes usando dos ciclos. funcionaba bien, pero al probar con mas ventas se demoraba mucho.
+
+4. buscar una mejor forma
+
+despues hice dos nuevas versiones. una usando Set y otra usando Map. la idea era evitar tantas comparaciones y encontrar los clientes repetidos de una forma mas sencilla.
+
+5. pruebas y resultados
+
+probe las tres versiones con las ventas originales y con 5.000 ventas generadas. todas encontraron los mismos clientes.
+
+tambien medi cuanto tardaba cada una:
+![pruebas de clientes recurrentes](img/minirreto9.png)
+
+la version original no la probe con 100.000 ventas porque podia tardar demasiado.
