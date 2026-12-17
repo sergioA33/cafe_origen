@@ -113,3 +113,13 @@ medicion de tiempos
 100.000 ventas: 38,715 segundos.
 
 Al duplicar la cantidad de ventas, el tiempo aumenta bastante. Esto se relaciona con O(n²), porque se realizan muchas comparaciones entre las ventas. El uso de includes tambien agrega trabajo.
+
+----------mini reto 7 --------
+
+En este minirreto compare dos formas de calcular las ventas de una ciudad.
+La primera utiliza map, filter y reduce. La segunda utiliza un solo ciclo for...of.
+Con 10.000 ventas, las dos funciones dieron el mismo resultado: 486058000.
+La version con metodos realiza cuatro recorridos completos y crea tres arreglos nuevos. La version de una pasada realiza un recorrido y no crea arreglos intermedios.
+
+Las dos tienen complejidad O(n) en tiempo, porque las constantes no se tienen en cuenta en Big O. En memoria, la primera es O(n) y la segunda O(1).
+Decidi dejar la version de una pasada porque utiliza menos memoria y realiza menos recorridos.
