@@ -97,3 +97,19 @@ totalPorCiudadContador: O(n), porque suma las ventas por ciudad.
 
 primeraVenta: O(1), porque obtiene directamente la primera venta.
 
+-----------mini reto 6----------
+
+n este minirreto cree la funcion clientesRecurrentes, que permite encontrar los clientes que han comprado mas de una vez.
+La funcion utiliza dos ciclos para comparar los clientes y tambien usa includes para revisar si ya fueron agregados.
+Al probarla con las ventas originales, encontro los clientes C01, C02 y C03.
+
+medicion de tiempos
+
+1.000 ventas: 5,063 ms.
+2.000 ventas: 13,422 ms.
+4.000 ventas: 43,93 ms.
+8.000 ventas: 200,267 ms.
+16.000 ventas: 797,107 ms.
+100.000 ventas: 38,715 segundos.
+
+Al duplicar la cantidad de ventas, el tiempo aumenta bastante. Esto se relaciona con O(n²), porque se realizan muchas comparaciones entre las ventas. El uso de includes tambien agrega trabajo.
