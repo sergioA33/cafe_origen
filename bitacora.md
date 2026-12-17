@@ -123,3 +123,5 @@ La version con metodos realiza cuatro recorridos completos y crea tres arreglos 
 
 Las dos tienen complejidad O(n) en tiempo, porque las constantes no se tienen en cuenta en Big O. En memoria, la primera es O(n) y la segunda O(1).
 Decidi dejar la version de una pasada porque utiliza menos memoria y realiza menos recorridos.
+
+---------mini reto 8 --------
