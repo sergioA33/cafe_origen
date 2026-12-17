@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # cafe origen - analisis de ventas
 
@@ -48,3 +49,5 @@ node src/reporte.js
 ## objetivo del proyecto
 
 practicar javascript mediante el analisis de ventas, utilizando ciclos, funciones, arreglos y objetos para organizar la informacion y obtener resultados.
+=======
+>>>>>>> a7bf707 (finalizacion mini reto 5 semana 1)

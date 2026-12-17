@@ -82,5 +82,18 @@ Al ejecutar el reporte no aparecieron errores y pude revisar las ventas validas,
 
 Tambien comprobe que el arreglo original conservara sus 12 ventas.
 
+----------mino reto  5-------
+En este minirreto cree el archivo generador.js para generar ventas automaticamente con diferentes productos, ciudades y clientes.
 
+tambien agregue tres funciones que cuentan las operaciones que realizan al revisar las ventas. Luego cree medir.js para probarlas con 100, 1.000, 10.000 y 100.000 ventas.
+
+complejidad big o
+
+totalVendidoContador: O(n), porque revisa todas las ventas.
+
+ventaMayorContador: O(n), porque busca la venta de mayor valor.
+
+totalPorCiudadContador: O(n), porque suma las ventas por ciudad.
+
+primeraVenta: O(1), porque obtiene directamente la primera venta.
 
