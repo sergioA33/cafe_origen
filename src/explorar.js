@@ -47,7 +47,10 @@ const {
     topProductosPorValor,
     clientesRecurrentes,
     clientesRecurrentesSet,
-    clientesRecurrentesMap
+    clientesRecurrentesMap,
+    mejorSemanaBruta,
+    mejorSemana,
+      parMasCercano
 } = require("./analitica");
 
 console.log("ventas validas:");
@@ -122,3 +125,42 @@ console.log(primerClienteUnico(ventas));
 console.log("prueba con ventas vacias:");
 console.log(productoEstrellaPorCiudad([]));
 console.log(primerClienteUnico([]));
+
+
+const ventasDiarias = [
+320, 410, 280, 390, 510, 620, 700, 300, 290, 450,
+480, 530, 610, 680, 350, 330, 420, 470, 560, 640,
+710, 380, 360, 440, 500, 590, 650, 720, 400, 370
+];
+
+console.log("semana por fuerza bruta:");
+console.log(mejorSemanaBruta(ventasDiarias, 7));
+
+console.log("semana optimizada:");
+console.log(mejorSemana(ventasDiarias, 7));
+
+
+const diasGenerados = Array.from(
+    { length: 100000 },
+    () => Math.floor(Math.random() * 1000)
+);
+
+console.time("fuerza bruta");
+const resultadoBruto = mejorSemanaBruta(diasGenerados, 7);
+console.timeEnd("fuerza bruta");
+console.time("ventana deslizante");
+const resultadoOptimizado = mejorSemana(diasGenerados, 7);
+console.timeEnd("ventana deslizante");
+console.log("resultados iguales:",
+    JSON.stringify(resultadoBruto) === JSON.stringify(resultadoOptimizado)
+);
+
+
+
+const preciosOrdenados = [...catalogo].sort((a, b) => a.precio - b.precio);
+console.log("presupuesto de 100.000:");
+console.log(parMasCercano(preciosOrdenados, 100000));
+console.log("presupuesto de 140.000:");
+console.log(parMasCercano(preciosOrdenados, 140000));
+console.log("presupuesto de 40.000:");
+console.log(parMasCercano(preciosOrdenados, 40000));

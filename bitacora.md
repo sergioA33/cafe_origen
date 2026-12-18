@@ -166,6 +166,17 @@ El primer cliente unico fue C04 y tambien pude encontrar el producto estrella de
 
 Con este ejercicio aprendi a usar Map para buscar precios y contar productos sin tener que repetir tantos recorridos.
 
-
-
 -----------mini reto 11--------
+En este ejercicio trabaje con las ventas de septiembre para encontrar la mejor semana, tomando siete dias seguidos.
+Primero hice una funcion que suma cada grupo de siete dias desde cero. Despues hice otra version usando ventana deslizante, que aprovecha la suma anterior para trabajar mas rapido.
+Las dos funciones encontraron el mismo resultado: la mejor semana empieza el dia 24 y tiene un total de 3670.
+Tambien hice una prueba con 100.000 dias generados al azar. Los resultados fueron iguales, pero la ventana deslizante tardo menos tiempo: la fuerza bruta tardo 2.091 ms y la optimizada 1.216 ms.
+Para la segunda parte hice una funcion que busca dos productos que se acerquen lo mas posible a un presupuesto sin pasarse. Para esto ordene los precios y use dos punteros, uno al inicio y otro al final.
+
+Realice pruebas con tres presupuestos:
+
+100.000: filtros de papel y Huila de 1 kg, para un total de 97.000.
+
+140.000: Sierra de 500 g y prensa francesa, para un total de 140.000.
+
+40.000: no encontro una combinacion y devolvio null.

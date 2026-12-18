@@ -340,6 +340,68 @@ function primerClienteUnico(ventas) {
     }
     return null;
 }
+
+function mejorSemanaBruta(dias, k) {
+    let mayor = 0;
+    let inicio = 0;
+    for (let i = 0; i <= dias.length - k; i++) {
+        let total = 0;
+        for (let j = i; j < i + k; j++) {
+            total += dias[j];
+        }
+        if (total > mayor) {
+         mayor = total;
+         inicio = i;
+        }
+    }
+    return {
+        total: mayor,
+        diaInicio: inicio + 1
+    };
+}
+function mejorSemana(dias, k) {
+    if (k > dias.length || k <= 0) {
+        return null;
+    }
+    let total = 0;
+    for (let i = 0; i < k; i++) {
+        total += dias[i];
+    }
+    let mayor = total;
+    let inicio = 0;
+    for (let i = k; i < dias.length; i++) {
+        total = total + dias[i] - dias[i - k];
+        if (total > mayor) {
+        mayor = total;
+         inicio = i - k + 1;
+        }
+    }
+    return {
+        total: mayor,
+        diaInicio: inicio + 1
+  };
+}
+
+
+function parMasCercano(precios, presupuesto) {
+    let izquierda = 0;
+    let derecha = precios.length - 1;
+    let mejor = null;
+    let mayor = 0;
+    while (izquierda < derecha) {
+        let suma = precios[izquierda].precio + precios[derecha].precio;
+        if (suma <= presupuesto && suma > mayor) {
+            mayor = suma;
+            mejor = [precios[izquierda], precios[derecha]];
+        }
+        if (suma > presupuesto) {
+         derecha--;
+        } else {
+          izquierda++;
+        }
+    }
+    return mejor;
+}
 module.exports = {
     valorVenta,
     totalVendido,
@@ -364,5 +426,8 @@ module.exports = {
     comboRegalo,
     comboRegaloMap,
     productoEstrellaPorCiudad,
-    primerClienteUnico
+    primerClienteUnico,
+    mejorSemanaBruta,
+    mejorSemana,
+    parMasCercano
 };
