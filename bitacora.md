@@ -124,27 +124,27 @@ La version con metodos realiza cuatro recorridos completos y crea tres arreglos 
 Las dos tienen complejidad O(n) en tiempo, porque las constantes no se tienen en cuenta en Big O. En memoria, la primera es O(n) y la segunda O(1).
 Decidi dejar la version de una pasada porque utiliza menos memoria y realiza menos recorridos.
 
----------mini reto 8 --------
+---------mini reto 9--------
 
 en este minirreto trabaje en mejorar la forma de encontrar los clientes que compran mas de una vez.
 
-1. entender el problema
+1 entender el problema
 
 primero revise lo que hacia la funcion y entendi que necesitaba encontrar los clientes que aparecian varias veces en las ventas.
 
-2. ejemplos
+2 ejemplos
 
 con las ventas que tenia desde el inicio, los clientes que se repetian eran C01, C02 y C03. tambien tuve en cuenta que podia no haber ventas o que ningun cliente se repitiera.
 
-3. primera forma de hacerlo
+3 primera forma de hacerlo
 
 al principio la funcion comparaba los clientes usando dos ciclos. funcionaba bien, pero al probar con mas ventas se demoraba mucho.
 
-4. buscar una mejor forma
+4 buscar una mejor forma
 
 despues hice dos nuevas versiones. una usando Set y otra usando Map. la idea era evitar tantas comparaciones y encontrar los clientes repetidos de una forma mas sencilla.
 
-5. pruebas y resultados
+5 pruebas y resultados
 
 probe las tres versiones con las ventas originales y con 5.000 ventas generadas. todas encontraron los mismos clientes.
 
@@ -152,3 +152,20 @@ tambien medi cuanto tardaba cada una:
 ![pruebas de clientes recurrentes](img/minirreto9.png)
 
 la version original no la probe con 100.000 ventas porque podia tardar demasiado.
+
+
+--------mini reto 10 ---------
+En este minirreto trabaje con el catalogo de productos y sus precios.
+
+Primero hice una funcion para buscar dos productos que sumaran el valor de una tarjeta de regalo. Empece con dos ciclos y despues hice otra version usando Map, que permite encontrar la combinacion mas rapido
+Tambien hice una funcion para encontrar el producto mas vendido en cada ciudad y otra para encontrar el primer cliente que compro una sola vez
+
+Realice varias pruebas y los resultados fueron correctos. Para la tarjeta de 87.000 encontre el cafe Huila de 500 g y el Sierra de 500 g. Para 61.000 encontre el Nariño de 250 g y la taza de ceramica. Con 50.000 no encontro ninguna combinacion.
+
+El primer cliente unico fue C04 y tambien pude encontrar el producto estrella de cada ciudad.
+
+Con este ejercicio aprendi a usar Map para buscar precios y contar productos sin tener que repetir tantos recorridos.
+
+
+
+-----------mini reto 11--------

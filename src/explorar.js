@@ -6,7 +6,9 @@ const {
     totalUnidades,
     ventaMayorValor,
     ventasDeCiudad,
-    promedioPorVenta
+    promedioPorVenta,
+    productoEstrellaPorCiudad,
+    primerClienteUnico
 } = require("./analitica");
 
 console.log("total vendido:");
@@ -98,3 +100,25 @@ for (const n of cantidadesMedicion) {
     clientesRecurrentesMap(datosMedicion);
     console.timeEnd("Map " + n);
 }
+
+const { catalogo } = require("./catalogo");
+const { comboRegalo, comboRegaloMap } = require("./analitica");
+
+console.log("combo de 87.000:");
+console.log(comboRegaloMap(catalogo, 87000));
+
+console.log("combo de 61.000:");
+console.log(comboRegaloMap(catalogo, 61000));
+
+console.log("combo de 50.000:");
+console.log(comboRegaloMap(catalogo, 50000));
+
+console.log("producto estrella por ciudad:");
+console.log(productoEstrellaPorCiudad(ventas));
+
+console.log("primer cliente unico:");
+console.log(primerClienteUnico(ventas));
+
+console.log("prueba con ventas vacias:");
+console.log(productoEstrellaPorCiudad([]));
+console.log(primerClienteUnico([]));
