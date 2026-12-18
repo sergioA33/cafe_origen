@@ -180,3 +180,10 @@ Realice pruebas con tres presupuestos:
 140.000: Sierra de 500 g y prensa francesa, para un total de 140.000.
 
 40.000: no encontro una combinacion y devolvio null.
+
+--------mini reto 12----------
+n este ultimo minirreto reuni las funciones que fui creando durante los ejercicios anteriores para completar el reporte de Cafe Origen.
+
+Actualice el archivo reporte.js para mostrar los resultados de las ventas, los clientes recurrentes, el producto mas vendido por ciudad, las combinaciones de productos para las tarjetas de regalo, el primer cliente unico y la mejor semana de ventas.
+Tambien prepare el reporte para trabajar con las 12 ventas iniciales o con una cantidad de ventas generadas desde la terminal. Por ejemplo, puedo ejecutar el programa con 1000 o 100000 ventas.
+

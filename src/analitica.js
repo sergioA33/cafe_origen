@@ -429,5 +429,10 @@ module.exports = {
     primerClienteUnico,
     mejorSemanaBruta,
     mejorSemana,
-    parMasCercano
+    parMasCercano,
+    clientesRecurrentesSet,
+    productoEstrellaPorCiudad,
+     comboRegaloMap,
+   primerClienteUnico,
+    mejorSemana
 };
